@@ -53,11 +53,13 @@ centralized coordination service.
 - zoo.cfg添加如下配置:
 	- **syncLimit**:follower同步leader的超时时长. 单位: tickTime个数
 	- **server.[x]=[hostname]:[syncPort]:[electPort]**: x表示server对应的编号.要求在dataDir 目录下创建一个myid文件, 里面放置对应的x编号. hostname为对应的域名, 需要在hosts文件中配置. 第一个端口(*syncPort*)为follower节点和leader节点通信的端口,第二个端口(*electPort*)为leader选举时用的端口
+	
 	![multinode-config](attachment/img/1/multinode-config.png)
 	
 - dataDir 目录下创建myid文件, 里面填入配置的[x]的数字
 - /etc/hosts中添加相应的域名配置:
 ![host-config](attachment/img/1/hosts-config.png)
+
 - 启动不同节点的server, 可看到如下不同的信息:
 ![multinode-server-leader](attachment/img/1/multinode-server-leader.png)
 
