@@ -58,7 +58,8 @@ centralized coordination service.
 	
 - dataDir 目录下创建myid文件, 里面填入配置的[x]的数字
 - /etc/hosts中添加相应的域名配置:
-![host-config](attachment/img/1/hosts-config.png)
+
+	![host-config](attachment/img/1/hosts-config.png)
 
 - 启动不同节点的server, 可看到如下不同的信息:
 ![multinode-server-leader](attachment/img/1/multinode-server-leader.png)
