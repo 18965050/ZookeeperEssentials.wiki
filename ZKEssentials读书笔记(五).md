@@ -60,38 +60,49 @@
 ###四字命令
 zk提供了telnet或nc方式的四字监控管理命令
 - conf: 显示server配置信息
+
 ![zk数据模型](attachment/img/5/four-letter-word-conf.png)
 
 - cons: 所有连接到server的client会话信息
+
 ![zk数据模型](attachment/img/5/four-letter-word-cons.png)
 
 - crst: 重置client连接会话统计信息
+
 ![zk数据模型](attachment/img/5/four-letter-word-crst.png)
 
 - dump: 显示突出的会话和ephemeral znode信息. 只适用在leader节点上
+
 ![zk数据模型](attachment/img/5/four-letter-word-dump.png)
 
 - envi: 显示环境变量
+
 ![zk数据模型](attachment/img/5/four-letter-word-envi.png)
 
 - ruok: 检测server运行是否正常. 正常则响应`imok`,否则没有响应
+
 ![zk数据模型](attachment/img/5/four-letter-word-ruok.png)
 
 - srst: 重置server统计信息
+
 ![zk数据模型](attachment/img/5/four-letter-word-srst.png)
 
 - stat: 显示server和连接client信息
+
 ![zk数据模型](attachment/img/5/four-letter-word-stat.png)
 
 - srvr: 只显示server信息
+
 ![zk数据模型](attachment/img/5/four-letter-word-srvr.png)
 
 - wchs: 显示server上watch简单信息
+
 ![zk数据模型](attachment/img/5/four-letter-word-wchs.png)
 
 - wchc: 显示server上watch详细信息,以连接会话排序
 - wchp: 显示server上watch详细信息,以路径排序
 - mntr: 集群健康状态检测
+
 ![zk数据模型](attachment/img/5/four-letter-word-mntr.png)
 
 ###JMX
