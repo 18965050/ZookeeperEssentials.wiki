@@ -103,6 +103,6 @@ zk提供了telnet或nc方式的四字监控管理命令
 - wchp: 显示server上watch详细信息,以路径排序
 - mntr: 集群健康状态检测
 
-![zk数据模型](attachment/img/5/four-letter-word-mntr.png)
+  ![四字命令](attachment/img/5/four-letter-word-mntr.png)
 
 ###JMX
