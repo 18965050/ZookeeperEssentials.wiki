@@ -1,4 +1,4 @@
-##ZK Java API 接口
+## ZK Java API 接口
 
 ZooKeeper(String connectString, int sessionTimeout,Watcher watcher)
 - connectString: 逗号分隔的 *host:port* 连接字符串

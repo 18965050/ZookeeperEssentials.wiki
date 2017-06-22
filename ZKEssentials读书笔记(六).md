@@ -6,7 +6,7 @@
 
 --------
 
-##Curator组件
+## Curator组件
 Curator组件包括:
 - client: 对ZooKeeper Java client API的封装.是低阶(*low-level*)的API
 - framework: 高阶(*high-level*)的API
@@ -15,7 +15,7 @@ Curator组件包括:
 
 ![curator-stack](attachment/img/6/curator-stack.png)
 
-##Curator Client
+## Curator Client
 curator client提供了如下的特性:
 - 连接管理
 - 重试功能
@@ -33,13 +33,13 @@ CuratorZookeeperClient(String connectString, int sessionTimeoutMs, int connectio
 	- RetryOneTime: 只retry一次
 	- RetryUntilElapsed: retry直到达到设定的时间值
 
-##Curator框架
+## Curator框架
 curator框架提供如下功能:
 - 自动连接管理
 - 简单灵活API
 - 丰富的Recipes
 
-##Curator Recpies
+## Curator Recpies
 - leader election:curator提供了两种选举方式.
 	- leader latch: 随机选举
 	- leader selector: 根据请求server的顺序选举
@@ -59,7 +59,7 @@ curator框架提供如下功能:
 	- Distributed delay queue
 	- Simple distributed queue
 	
-##Curator工具
+## Curator工具
 curator提供了很多实用的工具,用于:
 - testing server
 - testing cluster
@@ -68,7 +68,7 @@ curator提供了很多实用的工具,用于:
 - BlockingQueueConsumer
 - Reaper: 删除没有子目录和数据的节点
 
-##Curator扩展
+## Curator扩展
 curator extension包含其他的recipes.命名规则为: curator-x-name
 目前已有的扩展包括:
 - 服务发现
@@ -76,4 +76,4 @@ curator extension包含其他的recipes.命名规则为: curator-x-name
 - Curator RPC proxy
 - ZKClient bridge
 
-##Exhibitor
+## Exhibitor

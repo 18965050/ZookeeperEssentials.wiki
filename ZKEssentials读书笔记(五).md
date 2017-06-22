@@ -7,13 +7,13 @@
 
 --------
 
-##配置ZK Server
-###Server配置
+## 配置ZK Server
+### Server配置
 - clientPort: client连接端口. 默认值2181
 - dataDir: 数据目录
 - tickTime: tick是ZK默认时间单位. 默认2000,单位:ms
 
-###存储配置
+### 存储配置
 - dataLogDir: 事务日志目录. 若没配置, 使用dataDir
 - preAllocSize: 预分配的事务日志文件大小. 默认64M
 - snapCount: 事务满足写入事务日志文件的条目数. 默认:100000
@@ -23,14 +23,14 @@
 - autopurge.purgeInterval: dataDir和dataLogDir中快照文件清理保存时间间隔. 默认为0, 表示不开启清理功能.配置为>0的数值表示开启清理功能. 单位:小时
 - syncEnabled: zk 3.4.6及之后的版本新加入的配置.运行观察者节点(*observer*)记录事务和写入磁盘.激活此功能会减少恢复时间
 
-###网络配置
+### 网络配置
 - globalOutstandingLimit: 由于zk client可能会有很多,未防止多client频繁请求对server造成压力, 此配置项用作节流控制(*throttle*).默认:1000
 - maxClientCnxns: 单个server承担的最大并发client数量. 默认:60
 - clientPortAddress:允许连接的client ip和端口
 - minSessionTimeout: 最小会话超时时长.默认: 2个tick
 - maxSessionTimeout: 最大会话超时时长.默认: 20个tick
 
-##配置ZK集群
+## 配置ZK集群
 - electionAlg: zk集群leader选举配置参数.
 	- 0: UDP方式
 	- 1: 非认证UDP快速leader election方式
@@ -43,11 +43,11 @@
 - cnxTimeout: leader election通知连接超时. 此配置只有在electionAlg为3时有效
 - server.x=[hostname]:port1[:port2]: 集群配置参数.
 
-###定额(*quorum*)配置
+### 定额(*quorum*)配置
 - group.x=nnnnn[:nnnnn]: 集群组配置. x为组标识, nnnn为server标识
 - weight.x=nnnnn: server权重配置.
 
-##ZK最佳实践
+## ZK最佳实践
 - 定期清理数据目录(*dataDir*)和日志目录(*dataLogDir*)
 - ZK使用log4j作为日志记录. log4j最好配置自滚动日志文件(*auto-rollover logfile*)
 - client连接server的连接字符串需要和server配置一致.否则会出现奇怪的问题
@@ -56,8 +56,8 @@
 - 注意server Java堆内存的合理分配
 - 使用诸如`vmstat`命令实时监控
 
-##ZK实例监控
-###四字命令
+## ZK实例监控
+### 四字命令
 zk提供了telnet或nc方式的四字监控管理命令
 - conf: 显示server配置信息
 
@@ -105,4 +105,4 @@ zk提供了telnet或nc方式的四字监控管理命令
 
   ![四字命令](attachment/img/5/four-letter-word-mntr.png)
 
-###JMX
+### JMX

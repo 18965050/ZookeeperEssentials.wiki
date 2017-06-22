@@ -1,4 +1,4 @@
-##定义分布式系统(*distribute system*)
+## 定义分布式系统(*distribute system*)
 一个分布式系统应该具有的几个特性:
 - 资源共享
 - 扩展性
@@ -7,8 +7,8 @@
 - 容灾
 - 接口抽象
 
-##ZooKeeper
-###什么是ZooKeeper
+## ZooKeeper
+### 什么是ZooKeeper
 >Apache ZooKeeper is an effort to develop a highly scalable, reliable, and robust
 centralized service to implement coordination in distributed systems that developers
 can straightaway use in their applications through a very simple interface to a
@@ -16,14 +16,14 @@ centralized coordination service.
 
 > Apache Zookeeper是一个高可扩展的,可靠的,健壮的分布式协调处理器.开发者可直接使用简单的接口来使用这些应用
 
-###Zookeeper可做什么
+### Zookeeper可做什么
 - 配置管理(*Configuration Management*)
 - 名称服务(*Name Service*)
 - 分布式同步,比如锁(*Lock*),屏障(*Barrier*)
 - 集群成员操作.比如节点存活检测/成员节点加入
 
-##配置,运行ZooKeeper
-###Standalone配置方式
+## 配置,运行ZooKeeper
+### Standalone配置方式
 - 由于zookeeper由Java开发,运行JVM. 确认JDK安装,并配置$JAVA_HOME环境变量
 ![panel](attachment/img/1/java-version.png)
 - 下载zookeeper 运行包(目前我使用的是zookeeper-3.4.5.tar.gz), 并解压
@@ -42,13 +42,13 @@ centralized coordination service.
 - 执行`$ZK_HOME/bin/zkServer.sh status`, 查看状态
 ![panel](attachment/img/1/zkserver-stop-status.png)
 
-###Client连接及操作
+### Client连接及操作
 - 通过`${ZK_HOME}/bin/zkCli.sh –server zk_server:port`连接zk server(也可以直接运行`${ZK_HOME}/bin/zkCli.sh`连接默认配置)
 ![zkcli-connect](attachment/img/1/zkcli-connect.png)
 - 命令运行
 ![zkcli-oper](attachment/img/1/zkcli-oper.png)
 
-###MultiNode Cluster配置方式
+### MultiNode Cluster配置方式
 - 前面配置同Standalone的配置
 - zoo.cfg添加如下配置:
 	- **syncLimit**:follower同步leader的超时时长. 单位: tickTime个数

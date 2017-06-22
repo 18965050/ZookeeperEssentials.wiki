@@ -3,7 +3,7 @@
 
 --------
 
-##屏障(*Barrier*)
+## 屏障(*Barrier*)
 barrier是一种同步状态. 指的是阻塞分布式进程直到达到一定数量后才可以继续进行.
 ZK实现:
 - 设置一路障节点, 比如/zk_barrier
@@ -15,7 +15,7 @@ ZK实现:
 - watch被调用, 再次通过exist()返回true或false来判断是否可以继续进行
 
 
-##双重屏障(*Double Barrier*)
+## 双重屏障(*Double Barrier*)
 双重屏障是一种特殊的屏障,其用来同步一个任务的开始和结束. 当有足够多的进程进入屏障后，才开始执行任务；当所有的进程都执行完各自的任务后，屏障才撤销。
 ZK实现:
 - 加入屏障
@@ -41,7 +41,7 @@ ZK实现:
 
 上述的流程有个很大的问题, 即羊群效应(*herd effect*). 这可以通过创建临时有序目录(*ephemeral sequential*)来解决. 这样每一个节点只要watch其前面的一个子目录, 而不是父目录就可以了
 
-##队列(*Queue*)
+## 队列(*Queue*)
 分布式队列遵循生产者-消费者模型,并严格按照FIFO的顺序执行. 这在ZK中可以通过有序znode来实现.
 ZK实现:
 - 创建/queue作为父目录
@@ -54,7 +54,7 @@ ZK实现:
 - client通过get_children()方法,并找出最小序号目录进行处理, 处理结束删除此目录
 - 需要注意的是client 删除子目录可能不成功.这是由于被其他client获得了处理权. 这需要再次delete
 
-##锁(*Lock*)
+## 锁(*Lock*)
 ZK实现如下:
 - 获取锁
 	- 调用 `create("/_locknode_/lock-",CreateMode=EPHEMERAL_SEQUENTIAL)` 
@@ -65,13 +65,13 @@ ZK实现如下:
 	- 获得锁的节点删除子目录, 触发下一个client获得锁
 	- 下一个触发的client是序号第二小的节点
 
-##领导选举(*Leader Election*)
+## 领导选举(*Leader Election*)
 还来利用ephemeral sequential znode来实现.序号后缀最小的为leader,其他为follower. 当leader崩溃后, 序号后缀第二小的为leader, 其他为follower
 
-##成员管理(*Membership*)
+## 成员管理(*Membership*)
 利用ephemeral znode来实现. 这个比较简单, 不细说了
 
-##两阶段提交(*Two-phase Commit*)
+## 两阶段提交(*Two-phase Commit*)
 两阶段提交包括两个阶段
 - 阶段一: 协调节点(*coordinator node*)向事务(*transaction*)的所有参与方节点发出投票请求,事务提交或事务回滚
 - 阶段二: 如果事务所有投票节点投票事务提交, 则协调节点决定事务提交. 只要有一个投票节点事务回滚, 则协调节点决定事务回滚
@@ -86,6 +86,6 @@ ZK实现:
 - 当所有临时子目录数据为提交时,整个事务提交. 否则事务回滚. 将最终数据写入/2PC_Transactions/TX/tx_result znode中
 - 事务参与节点监听到数据变化后, 得知事务是否最终提交或回滚
 
-##服务发现(*Service Discovery*)
+## 服务发现(*Service Discovery*)
 通过对子目录变化监听, 可比较简单实现此功能
 	

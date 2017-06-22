@@ -1,7 +1,7 @@
-##ZooKeeper架构
+## ZooKeeper架构
 ![zk架构](attachment/img/2/zk_client_server_connect.png)
 
-##ZK数据模型
+## ZK数据模型
 ZK数据模型类似于Unix的文件系统(*filesystem*).每个节点在zk中被称为znode,里面可以存储数据
 ![zk数据模型](attachment/img/2/data_model.png)
 
@@ -9,10 +9,10 @@ ZK数据模型类似于Unix的文件系统(*filesystem*).每个节点在zk中被
 - 目前znode路径(*path*)只能以绝对路径方式表示, 不支持相对路径(*chroot 这个不清楚最新版的zk是否支持*)
 - znode节点还包含版本号,创建,修改时间,访问控制列表(*ACL*)等信息. 当节点数据变更时,版本号会相应的增加
 
-##znode类型
+## znode类型
 znode有两种类型(每种类型又有有序,无序之分),在节点创建时指定
 
-###persistent znode
+### persistent znode
 - 持久化的znode创建之后,必须手动才能删除. 示例如下:
 	```
 	create /hello world
@@ -20,7 +20,7 @@ znode有两种类型(每种类型又有有序,无序之分),在节点创建时�
 	```
 - 持久化znode一般用作数据存储,配置管理
 
-###ephemeral znode
+### ephemeral znode
 - 临时znode在会话结束,客户端或服务端崩溃的情况下会删除. 当然,也可以手动删除
 - 临时znode不能拥有子节点
 
@@ -33,7 +33,7 @@ znode有两种类型(每种类型又有有序,无序之分),在节点创建时�
 
 - 临时znode的这种特性非常适合用作成员管理(*member management*)
 
-###sequential znode
+### sequential znode
 - zk对于有序节点会自动在节点名称后添加序号(*十位数字,单向递增*)
 
 	```
@@ -44,7 +44,7 @@ znode有两种类型(每种类型又有有序,无序之分),在节点创建时�
 
 - 有序znode的这种特性适合用作分布式队列或锁的实现
 
-##Watch
+## Watch
 - zk client在对znode操作时可注册Watch.这样,当此znode发生变化(比如数据变化,节点子节点变化等)时,**所有注册的**Watch都会收到相应的事件,进行处理
 - **Watch是一次性的**. 当触发后需要继续监听相应的事件, 需要再次注册Watch
 - znode触发watch的事件包括:
@@ -62,13 +62,13 @@ znode有两种类型(每种类型又有有序,无序之分),在节点创建时�
 ![用Watch进行成员管理](attachment/img/2/watch_member_management.png)
 
 
-##ZK操作
+## ZK操作
 ![ZK操作](attachment/img/2/zk_operation.png)
 
-##ZK访问控制列表(ACL)
+## ZK访问控制列表(ACL)
 ZK的ACL类似于Unix系统中的权限控制, 但其没有拥有者(*ownership*)的概念
 
-###内建的4中认证机制
+### 内建的4中认证机制
 - World: 任何人都可以访问ZK服务
 - Auth: 用户认证
 - Digest:用户名/密码认证
@@ -81,7 +81,7 @@ ZK也支持插件形式的自定义认证机制
 ZK中, 每个ACL有认证机制, 身份ID和对应的权限三部分组成.ZK中已定义了一些默认的ACL:
 ![内建ACL](attachment/img/2/buildin-acl.png)
 
-##ZK状态(*stat*)结构
+## ZK状态(*stat*)结构
 ZK znode状态结构可通过 `stat` 或 `ls2` 命令查看.
 - cZxid: 节点创建时的事务ID
 - mZxid: 节点修改时的事务ID
@@ -95,16 +95,16 @@ ZK znode状态结构可通过 `stat` 或 `ls2` 命令查看.
 - dataLength: 节点数据长度
 - numChildren: 节点子节点数量
 
-##ZK内部工作原理
+## ZK内部工作原理
 zk集群有个定额(*quorum*)的概念,数据存储或维持集群可用性必须要达到定额的数量. 定额数量由公式 `total_num%2+1` j计算. 比如一个有5台机器组成的ZK集群,定额数量是3, 而由6台机器组成的ZK集群,定额数量是4. 这也是为什么ZK集群一般由奇数服务组成.
 
-###会话
+### 会话
 - zk client和server连接, 会生成一个会话. 会话id为64位的数字.
 - client连接server,可以设置会话超时时长(*SESSION_TIMEOUT*),单位毫秒.在会话超时时长内, client会向server发心跳检测, server会重置client的超时时长. 如果由于网络拥塞或断开等原因,导致会话超时,会话就会过期无效了(*expired*). 因此对于网络情况不太好的环境或大量机器组成的集群,建议SESSION_TIMEOUT设置长些
 - 会话状态流程图见下:
   ![内建ACL](attachment/img/2/session-stat-flow.png)
 
-##事务(*更新请求才会有事务的概念*)
+## 事务(*更新请求才会有事务的概念*)
 - ZK集群中的服务器分为领导者(*leader*)和追谁者(*follower*). 所有更改操作(修改数据, 增删节点等操作)都由leader发起,由followers进行投票决定.而所有读取请求(getData, exists等操作)均直接从follower获取, 以保证速度
 - ZK集群内部使用ZAB(ZooKeeper Atomic Broadcasting)协议进行消息的广播. ZAB协议是事务的, 确保要不一起成功, 或一起失败
 - ZK中的每个事务都需要经过两个流程: **选举领导者**和**原子广播**
