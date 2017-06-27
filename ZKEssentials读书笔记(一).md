@@ -30,7 +30,7 @@ centralized coordination service.
 - 配置$ZK_HOME环境变量, 并将$ZK_HOME/bin 目录添加到$PATH环境变量中
 ![panel](attachment/img/1/export_zk_envar.png)
 - 进入$ZK_HOME/conf 目录下, 创建zoo.cfg配置文件(可重命名zoo_sample.cfg为zoo.cfg),并修改如下配置项:
-	- **tickTime**: 用于client端心跳检测的会话超时.单位:ms. 最小的会话超时是timeTime的2倍
+	- **tickTime**: 用于client端心跳检测的会话超时.单位:ms. 最小的会话超时是tickTime的2倍
 	- **dataDir**: 数据存储目录.包括数据库快照(*snapshot*)和数据库更新的事务(*transaction*)日志.<font color="red">注意: 如果目录不存在, 需要预先创建</font>
 	- **clientPort**: client连接端口号
 - 运行`$ZK_HOME/bin/zkServer.sh start`, 启动zookeeper server
